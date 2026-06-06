@@ -21,12 +21,14 @@
 /* Position Variants */
 .floating-cta-position-bottom-right {
     right: var(--cta-side-offset);
-    flex-direction: row-reverse;
+    left: auto;
+    flex-direction: row;
 }
 
 .floating-cta-position-bottom-left {
     left: var(--cta-side-offset);
-    flex-direction: row;
+    right: auto;
+    flex-direction: row-reverse;
 }
 
 /* CTA Circle Button */
@@ -74,11 +76,13 @@
 /* Label Spacing based on orientation */
 .floating-cta-position-bottom-right .floating-cta-label {
     margin-right: 12px;
+    margin-left: 0;
     transform-origin: right center;
 }
 
 .floating-cta-position-bottom-left .floating-cta-label {
     margin-left: 12px;
+    margin-right: 0;
     transform-origin: left center;
 }
 
