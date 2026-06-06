@@ -1,10 +1,17 @@
-/* Floating CTA Button Stylesheet */
+/* Floating CTA Button — Frontend Styles */
 
 :root {
     --cta-button-color: #25d366;
     --cta-pulse-shadow-color: rgba(37, 211, 102, 0.5);
     --cta-bottom-offset: 20px;
     --cta-side-offset: 20px;
+    --cta-button-size: 60px;
+}
+
+/* Entrance animation */
+@keyframes floating-cta-enter {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Container */
@@ -15,7 +22,22 @@
     display: flex;
     align-items: center;
     text-decoration: none;
+    will-change: transform;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: floating-cta-enter 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* Delay: hidden until JS adds .floating-cta-visible */
+.floating-cta-delayed {
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+    transition: opacity 0.4s ease;
+}
+
+.floating-cta-delayed.floating-cta-visible {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 /* Position Variants */
@@ -33,8 +55,8 @@
 
 /* CTA Circle Button */
 .floating-cta-button-circle {
-    width: 60px;
-    height: 60px;
+    width: var(--cta-button-size);
+    height: var(--cta-button-size);
     border-radius: 50%;
     background-color: var(--cta-button-color);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
@@ -45,12 +67,13 @@
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
     border: none;
     outline: none;
+    flex-shrink: 0;
 }
 
-/* Icons */
+/* Icons — scale with button size */
 .floating-cta-icon {
-    width: 28px;
-    height: 28px;
+    width: calc(var(--cta-button-size) * 0.467);
+    height: calc(var(--cta-button-size) * 0.467);
     fill: #ffffff;
     display: block;
     transition: transform 0.3s ease;
@@ -68,9 +91,21 @@
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
     border: 1px solid rgba(0, 0, 0, 0.06);
     white-space: nowrap;
-    opacity: 0.95;
     pointer-events: none;
     transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Label visibility modes */
+.floating-cta-label-hover .floating-cta-label {
+    opacity: 0;
+}
+
+.floating-cta-label-hover:hover .floating-cta-label {
+    opacity: 1;
+}
+
+.floating-cta-label-hidden .floating-cta-label {
+    display: none;
 }
 
 /* Label Spacing based on orientation */
@@ -107,66 +142,39 @@
 
 /* Animations */
 
-/* 1. Pulse Animation (Continuous) */
+/* 1. Pulse */
 .floating-cta-animate-pulse .floating-cta-button-circle {
     animation: floating-cta-pulse-animation 2.2s infinite;
 }
 
 @keyframes floating-cta-pulse-animation {
-    0% {
-        box-shadow: 0 0 0 0 var(--cta-pulse-shadow-color);
-    }
-    70% {
-        box-shadow: 0 0 0 15px rgba(0, 0, 0, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
-    }
+    0%   { box-shadow: 0 0 0 0 var(--cta-pulse-shadow-color); }
+    70%  { box-shadow: 0 0 0 15px rgba(0, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
 }
 
-/* 2. Wiggle Animation (Continuous) */
+/* 2. Wiggle */
 .floating-cta-animate-wiggle .floating-cta-button-circle {
     animation: floating-cta-wiggle-animation 3s ease-in-out infinite;
 }
 
 @keyframes floating-cta-wiggle-animation {
-    0%, 100% {
-        transform: rotate(0deg);
-    }
-    5% {
-        transform: rotate(-12deg);
-    }
-    10% {
-        transform: rotate(14deg);
-    }
-    15% {
-        transform: rotate(-10deg);
-    }
-    20% {
-        transform: rotate(8deg);
-    }
-    25% {
-        transform: rotate(0deg);
-    }
+    0%, 100% { transform: rotate(0deg); }
+    5%  { transform: rotate(-12deg); }
+    10% { transform: rotate(14deg); }
+    15% { transform: rotate(-10deg); }
+    20% { transform: rotate(8deg); }
+    25% { transform: rotate(0deg); }
 }
 
-/* 3. Scale Animation (Continuous) */
+/* 3. Scale */
 .floating-cta-animate-scale .floating-cta-button-circle {
     animation: floating-cta-scale-animation 2.5s ease-in-out infinite;
 }
 
 @keyframes floating-cta-scale-animation {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.06);
-    }
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.06); }
 }
 
-/* Responsive Hide (Mobile Only) */
-@media (min-width: 768px) {
-    .floating-cta-mobile-only {
-        display: none !important;
-    }
-}
+/* Mobile-only responsive hide — breakpoint injected inline by PHP */
